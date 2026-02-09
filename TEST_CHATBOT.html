@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Chatbot - Quick Test</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .status {
+            text-align: center;
+            padding: 12px;
+            background: #e8f5e9;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            color: #2e7d32;
+            font-weight: 500;
+        }
+        .status.error {
+            background: #ffebee;
+            color: #c62828;
+        }
+        .status.loading {
+            background: #fff3e0;
+            color: #f57f17;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 80px;
+            transition: border-color 0.3s;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-send {
+            background: #667eea;
+            color: white;
+        }
+        .btn-send:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        .btn-clear {
+            background: #f5f5f5;
+            color: #555;
+        }
+        .btn-clear:hover {
+            background: #e0e0e0;
+        }
+        .response-box {
+            background: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 15px;
+            min-height: 100px;
+            max-height: 300px;
+            overflow-y: auto;
+            color: #333;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .response-box.empty {
+            color: #999;
+            font-style: italic;
+        }
+        .example-questions {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .example-questions h3 {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        .examples {
+            display: grid;
+            gap: 8px;
+        }
+        .example-btn {
+            padding: 10px;
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 12px;
+            color: #555;
+            transition: all 0.2s;
+        }
+        .example-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏥 Medical Chatbot</h1>
+        <div class="status" id="status">✅ Server Connected</div>
+
+        <div class="input-group">
+            <label for="question">Ask Any Medical Question:</label>
+            <textarea id="question" placeholder="Example: What are the benefits of vitamin C? How much daily?"></textarea>
+        </div>
+
+        <div class="button-group">
+            <button class="btn-send" onclick="sendQuestion()">Send Question</button>
+            <button class="btn-clear" onclick="clearAll()">Clear</button>
+        </div>
+
+        <label for="response" style="margin-bottom: 8px;">Response:</label>
+        <div class="response-box empty" id="response">Waiting for your question...</div>
+
+        <div class="example-questions">
+            <h3>Quick Examples:</h3>
+            <div class="examples">
+                <button class="example-btn" onclick="setQuestion('What are benefits of Vitamin D? How much daily?')">💊 Vitamin D Benefits</button>
+                <button class="example-btn" onclick="setQuestion('I weigh 70kg and exercise 4 days/week. How much protein daily?')">🥗 Protein Calculator</button>
+                <button class="example-btn" onclick="setQuestion('What foods help with high cholesterol?')">❤️ Heart Health</button>
+                <button class="example-btn" onclick="setQuestion('How to improve sleep quality naturally?')">😴 Sleep Tips</button>
+                <button class="example-btn" onclick="setQuestion('Best plant-based protein sources?')">🌱 Plant Proteins</button>
+                <button class="example-btn" onclick="setQuestion('Signs of iron deficiency?')">⚕️ Iron Deficiency</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const statusEl = document.getElementById('status');
+        const responseEl = document.getElementById('response');
+        const questionEl = document.getElementById('question');
+
+        // Check server on load
+        window.addEventListener('load', () => {
+            checkServer();
+        });
+
+        async function checkServer() {
+            try {
+                const response = await fetch('http://localhost:8000/', { 
+                    method: 'GET',
+                    timeout: 5000 
+                });
+                statusEl.textContent = '✅ Server Connected & Ready';
+                statusEl.className = 'status';
+            } catch (err) {
+                statusEl.textContent = '❌ Server Not Responding - Start server: python run_server.py';
+                statusEl.className = 'status error';
+            }
+        }
+
+        async function sendQuestion() {
+            const question = questionEl.value.trim();
+            
+            if (!question) {
+                responseEl.textContent = 'Please enter a question';
+                responseEl.className = 'response-box';
+                return;
+            }
+
+            responseEl.textContent = '⏳ Thinking...';
+            responseEl.className = 'response-box';
+
+            try {
+                const response = await fetch('http://localhost:8000/chat/text', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: question })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const data = await response.json();
+                
+                if (data.response) {
+                    responseEl.textContent = data.response;
+                    responseEl.className = 'response-box';
+                } else if (data.error) {
+                    responseEl.textContent = `❌ Error: ${data.error}\n\nMake sure to set a real OpenAI API key:\n$env:OPENAI_API_KEY = "sk-your-actual-key"`;
+                    responseEl.className = 'response-box';
+                } else {
+                    responseEl.textContent = 'Unexpected response format';
+                    responseEl.className = 'response-box';
+                }
+            } catch (err) {
+                responseEl.textContent = `❌ Connection Error: ${err.message}\n\nServer is not responding.\nMake sure to start it:\npython run_server.py`;
+                responseEl.className = 'response-box';
+                statusEl.textContent = '❌ Server Not Available';
+                statusEl.className = 'status error';
+            }
+        }
+
+        function setQuestion(text) {
+            questionEl.value = text;
+            questionEl.focus();
+        }
+
+        function clearAll() {
+            questionEl.value = '';
+            responseEl.textContent = 'Waiting for your question...';
+            responseEl.className = 'response-box empty';
+            questionEl.focus();
+        }
+
+        // Send on Ctrl+Enter
+        questionEl.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'Enter') {
+                sendQuestion();
+            }
+        });
+    </script>
+</body>
+</html>

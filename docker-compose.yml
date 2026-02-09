@@ -1,0 +1,11 @@
+version: '3.8'
+services:
+  labapp:
+    build: ./lab_record_app
+    ports:
+      - "5001:5001"
+    env_file:
+      - ./lab_record_app/.env
+    volumes:
+      - ./lab_record_app/uploads:/app/uploads
+    restart: unless-stopped

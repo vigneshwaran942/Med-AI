@@ -1,0 +1,12 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+jinja2==3.1.4
+python-multipart==0.0.9
+passlib[bcrypt]==1.7.4
+sqlalchemy==2.0.35
+pdf2image==1.17.0
+pillow==10.4.0
+httpx==0.27.2
+opencv-python>=4.8.0
+numpy>=1.26.0
+PyPDF2==3.0.1
