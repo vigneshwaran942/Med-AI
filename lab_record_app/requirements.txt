@@ -1,0 +1,10 @@
+Flask>=2.0
+pillow
+pytesseract
+reportlab
+whisper
+pydub
+SpeechRecognition
+openai
+python-dotenv
+requests

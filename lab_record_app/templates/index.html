@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>AI Lab Record Generator</title>
+  </head>
+  <body>
+    <h1>AI-Based Lab Record Generator</h1>
+    <form id="uploadForm" method="post" action="/process" enctype="multipart/form-data">
+      <label>Upload images (handwritten notes, code, outputs):</label><br>
+      <input type="file" name="images" multiple accept="image/*"><br><br>
+
+      <label>Upload audio (voice note):</label><br>
+      <input type="file" name="audio" accept="audio/*"><br><br>
+
+      <button type="submit">Generate Lab Record PDF</button>
+    </form>
+
+    <p>After submission, your browser will download the generated PDF.</p>
+  </body>
+</html>

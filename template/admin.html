@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Admin — Model Status</title>
+    <script src="https://unpkg.com/htmx.org@1.11.0"></script>
+    <style>body{font-family:system-ui,Segoe UI,Arial;padding:20px}</style>
+  </head>
+  <body>
+    <h1>Model status</h1>
+    <div id="status">Loading...</div>
+
+    <h2>Mode</h2>
+    <form id="modeForm" hx-post="/admin/set-mode" hx-target="#status" hx-swap="outerHTML">
+      <select name="mode">
+        <option value="auto">auto</option>
+        <option value="openai">openai</option>
+        <option value="demo">demo</option>
+        <option value="local">local</option>
+      </select>
+      <button type="submit">Set mode</button>
+    </form>
+
+    <script>
+      async function loadStatus(){
+        const res = await fetch('/admin/model-status');
+        const data = await res.json();
+        document.getElementById('status').innerText = JSON.stringify(data, null, 2);
+        // set selected in dropdown
+        const sel = document.querySelector('select[name=mode]');
+        if(sel && data.demo_mode){ sel.value = 'auto' }
+      }
+      loadStatus();
+    </script>
+  </body>
+</html>

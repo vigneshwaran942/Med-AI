@@ -1,0 +1,34 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+env/
+venv/
+.venv/
+
+# Environment variables / secrets
+.env
+*.env
+api_keys.json
+secrets/
+*.key
+*.pem
+*.crt
+
+# Data, models and logs
+data/
+models/
+logs/
+downloads/
+outputs/
+
+# Editors
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Database
+*.sqlite3

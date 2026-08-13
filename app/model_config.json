@@ -1,0 +1,7 @@
+{
+  "mode": "openai",
+  "advanced_model": true,
+  "fast_response": true,
+  "temperature": 0.2,
+  "max_tokens": 200
+}

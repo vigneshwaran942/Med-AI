@@ -1,0 +1,15 @@
+__pycache__/
+.venv/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+build/
+dist/
+.pytest_cache/
+lab_record_app/uploads/
+.git/
+.env
+*.sqlite3
+node_modules/
